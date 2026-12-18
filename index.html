@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e18"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VORTEX AI — Football Prediction Intelligence</title>
+<style>
+:root{--bg:#090e18;--panel:#101a2a;--panel2:#142238;--line:#22334b;--cyan:#55d9ff;--blue:#278cff;--muted:#91a4bc;--text:#eef6ff;--green:#42d69b;--amber:#ffbd59;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#173b5b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1450px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0 25px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#62e1ff,#247bff);display:grid;place-items:center;color:#071321;font-weight:1000;font-size:23px;box-shadow:0 0 28px #279dff55}.brand h1{font-size:21px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}.status{border:1px solid #735b2b;background:#2c2417;color:var(--amber);border-radius:20px;padding:7px 12px;font-size:11px}
+nav{display:flex;gap:7px;overflow:auto;padding:18px 0}.tab{border:1px solid var(--line);background:#0d1624;color:var(--muted);padding:10px 15px;border-radius:10px;white-space:nowrap}.tab.active{color:var(--cyan);border-color:#2679a5;background:#10273a}
+.hero{padding:24px 0 17px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric,.card{background:linear-gradient(145deg,#132238,#0e1725);border:1px solid var(--line);border-radius:15px;padding:17px}.metric label{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:27px;margin:7px 0 0}.metric small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;gap:12px}.section-head h3{margin:0;font-size:17px}.section-head span{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters input,.filters select,.field{background:#0b1421;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;min-width:145px}.match-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.match{background:linear-gradient(145deg,#132238,#0e1725);border:1px solid var(--line);border-radius:15px;padding:16px}.league{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.teams{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0}.team{font-size:15px;font-weight:750}.vs{color:var(--muted);font-size:11px}.pick{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.pick b{color:var(--cyan)}.confidence{font-weight:800;color:var(--green)}.meter{height:5px;background:#25364b;border-radius:9px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#238aff,#58e0ff);border-radius:9px}.tag{font-size:10px;color:var(--amber);border:1px solid #6c542d;padding:3px 7px;border-radius:20px}
+.actions{display:flex;gap:8px;margin-top:13px}.btn{border:1px solid #28658a;background:#12304a;color:var(--cyan);border-radius:8px;padding:8px 11px}.btn.primary{background:linear-gradient(100deg,#1685d8,#26b6df);color:#061421;border:0;font-weight:800}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:600px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.empty{color:var(--muted);padding:25px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.player-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.player{border:1px solid var(--line);background:#111d2d;border-radius:13px;padding:15px}.player h4{margin:0 0 5px}.player p{margin:0;color:var(--muted);font-size:12px}.player strong{font-size:23px;color:var(--cyan)}
+.notice{margin-top:22px;padding:13px 15px;border:1px solid #5b492c;background:#211d17;color:#cbb995;border-radius:11px;font-size:11px}
+.page{display:none}.page.active{display:block}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:13px}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.formrow input,.formrow select{flex:1;min-width:130px}
+footer{padding:25px 0;color:#71849b;font-size:11px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.match-list{grid-template-columns:1fr}.player-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.app{padding:14px}.brand h1{font-size:18px}.status{font-size:9px;padding:6px 8px}.metric{padding:13px}.metric strong{font-size:23px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">V</div><div><h1>VORTEX AI</h1><small>FOOTBALL PREDICTION INTELLIGENCE</small></div></div><div class="status">● MODE DÉMO — données fictives</div></header>
+<nav>
+<button class="tab active" data-page="dashboard">Vue d'ensemble</button><button class="tab" data-page="matches">Matchs & pronostics</button><button class="tab" data-page="scorers">Buteurs</button><button class="tab" data-page="tracker">Suivi des paris</button><button class="tab" data-page="method">Méthodologie</button>
+</nav>
+<main>
+<section class="page active" id="dashboard">
+<div class="hero"><div class="eyebrow">CENTRE DE CONTRÔLE</div><h2>Les données avant les intuitions.</h2><p>Repère les tendances, compare les marchés et garde une trace vérifiable de chaque prédiction. VORTEX AI est un prototype : les exemples ci-dessous sont fictifs.</p></div>
+<div class="grid">
+<div class="metric"><label>Matchs dans la démo</label><strong>8</strong><small>Exemples de démonstration</small></div>
+<div class="metric"><label>Pronostics affichés</label><strong>6</strong><small>Marchés variés</small></div>
+<div class="metric"><label>Paris suivis</label><strong id="trackedCount">0</strong><small>Ajoutés par toi</small></div>
+<div class="metric"><label>Bilan enregistré</label><strong id="balance">0,00 €</strong><small>Résultat des paris saisis</small></div>
+</div>
+<div class="section-head"><h3>Opportunités à examiner</h3><span>Exemples fictifs • ne pas miser sur cette base</span></div><div class="match-list" id="featured"></div>
+</section>
+<section class="page" id="matches">
+<div class="hero"><div class="eyebrow">MATCH CENTER</div><h2>Matchs & pronostics</h2><p>Filtre les rencontres et consulte le raisonnement illustratif associé à chaque marché.</p></div>
+<div class="filters"><input id="search" placeholder="Rechercher une équipe…"><select id="market"><option value="all">Tous les marchés</option><option>1N2</option><option>Plus de 2,5 buts</option><option>Les deux équipes marquent</option><option>Moins de 3,5 buts</option></select></div>
+<div class="match-list" id="allMatches"></div>
+</section>
+<section class="page" id="scorers">
+<div class="hero"><div class="eyebrow">PLAYER INTELLIGENCE</div><h2>Analyse des buteurs</h2><p>Exemples de fiches joueurs. Une vraie analyse devra s'appuyer sur les minutes jouées, titularisations, tirs, tirs cadrés, penalties et adversaire.</p></div>
+<div class="player-grid" id="players"></div>
+</section>
+<section class="page" id="tracker">
+<div class="hero"><div class="eyebrow">PERFORMANCE TRACKER</div><h2>Ton suivi de paris</h2><p>Enregistre les paris que tu as réellement pris. Le bilan se calcule à partir des mises et cotes saisies.</p></div>
+<div class="card"><h3>Ajouter un pari</h3><div class="formrow"><input class="field" id="betName" placeholder="Ex. Équipe A — plus de 1,5 buts"><input class="field" id="stake" type="number" min="0" step=".01" placeholder="Mise (€)"><input class="field" id="odds" type="number" min="1.01" step=".01" placeholder="Cote"></div><div class="formrow"><select class="field" id="result"><option value="pending">En attente</option><option value="won">Gagné</option><option value="lost">Perdu</option><option value="void">Remboursé</option></select><button class="btn primary" id="addBet">Ajouter au suivi</button></div></div>
+<div class="section-head"><h3>Historique</h3><button class="btn ghost" id="clearBets">Effacer l'historique</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Pari</th><th>Mise</th><th>Cote</th><th>Résultat</th><th>Gain net</th><th></th></tr></thead><tbody id="betRows"><tr><td colspan="6" class="empty">Aucun pari enregistré.</td></tr></tbody></table></div>
+</section>
+<section class="page" id="method">
+<div class="hero"><div class="eyebrow">TRANSPARENCE</div><h2>Comment VORTEX doit analyser</h2><p>Un pourcentage de confiance n'est pas une garantie. Le moteur réel devra calculer des probabilités calibrées, les comparer aux cotes et mesurer ses performances hors échantillon.</p></div>
+<div class="two"><div class="card"><h3>Les données nécessaires</h3><ul><li>Résultats et forme récente, pondérés par la force des adversaires.</li><li>Statistiques domicile / extérieur et buts attendus (xG).</li><li>Compositions, blessures, suspensions et temps de jeu.</li><li>Pour les buteurs : tirs, tirs cadrés, minutes, titularisations et penalties.</li><li>Cotes horodatées de plusieurs opérateurs autorisés.</li></ul></div><div class="card"><h3>Les contrôles qualité</h3><ul><li>Comparer prédictions et résultats réels.</li><li>Afficher le taux de réussite avec le nombre de paris.</li><li>Suivre le ROI, la cote moyenne et les séries de pertes.</li><li>Évaluer la calibration avec le score de Brier.</li><li>Ne jamais présenter une sélection comme sûre.</li></ul></div></div>
+<div class="notice">Important : cette version est un prototype interactif avec données fictives. Elle ne récupère pas encore les matchs du jour, les compositions, les cotes ou les résultats en direct. Pour passer en production, il faudra connecter une API football et une source de cotes, vérifier leurs licences et ajouter une clé API côté serveur (jamais dans le navigateur).</div>
+</section>
+<div class="notice">Jeu responsable : les statistiques et modèles ne garantissent aucun gain. Fixe un budget que tu peux perdre et ne cherche pas à te refaire.</div>
+</main><footer>VORTEX AI © Prototype • Football Prediction Intelligence</footer></div>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
+const demo=[
+{league:"Ligue 1 • Exemple",home:"Paris FC",away:"Lyon",date:"Démonstration",market:"Plus de 2,5 buts",pick:"Plus de 2,5 buts",confidence:67,why:"Projection illustrative basée sur un scénario offensif fictif. À remplacer par les xG et la forme réels."},
+{league:"Premier League • Exemple",home:"Arsenal",away:"Newcastle",date:"Démonstration",market:"1N2",pick:"Arsenal gagne",confidence:64,why:"Exemple de lecture domicile/extérieur. Vérifier les absences et les cotes avant toute décision."},
+{league:"Liga • Exemple",home:"Real Sociedad",away:"Villarreal",date:"Démonstration",market:"Les deux équipes marquent",pick:"Oui",confidence:61,why:"Illustration du marché BTTS. Il faudrait vérifier la fréquence de buts marqués et encaissés."},
+{league:"Serie A • Exemple",home:"Milan",away:"Atalanta",date:"Démonstration",market:"Plus de 2,5 buts",pick:"Plus de 2,5 buts",confidence:59,why:"Exemple fictif, sans données actuelles ni vérification des compositions."},
+{league:"Bundesliga • Exemple",home:"Dortmund",away:"Leipzig",date:"Démonstration",market:"Les deux équipes marquent",pick:"Oui",confidence:66,why:"Analyse illustrative des profils offensifs, à recalculer avec des statistiques réelles."},
+{league:"Ligue 1 • Exemple",home:"Lille",away:"Rennes",date:"Démonstration",market:"Moins de 3,5 buts",pick:"Moins de 3,5 buts",confidence:72,why:"Exemple de sélection à probabilité supposée élevée, mais sans validation statistique."}
+];
+function card(m){return `<article class="match"><div class="league">${m.league} · ${m.date}</div><div class="teams"><span class="team">${m.home}</span><span class="vs">VS</span><span class="team">${m.away}</span></div><div class="pick"><div><small style="color:var(--muted)">MARCHÉ ILLUSTRATIF</small><br><b>${m.pick}</b></div><div class="confidence">${m.confidence}%</div></div><div class="meter"><i style="width:${m.confidence}%"></i></div><p style="color:var(--muted);font-size:12px">${m.why}</p><div class="actions"><button class="btn" onclick="alert('Démonstration uniquement : aucune donnée réelle derrière cette prédiction.')">Voir l'analyse</button><button class="btn ghost" onclick="document.querySelector('[data-page=tracker]').click();document.getElementById('betName').value='${m.home} - ${m.away} : ${m.pick}'">Suivre ce pari</button></div></article>`}
+document.getElementById('featured').innerHTML=demo.slice(0,4).map(card).join('');
+function renderMatches(){let q=document.getElementById('search').value.toLowerCase(),mk=document.getElementById('market').value;document.getElementById('allMatches').innerHTML=demo.filter(m=>(m.home+' '+m.away).toLowerCase().includes(q)&&(mk==='all'||m.market===mk)).map(card).join('')||'<div class="empty">Aucun match ne correspond.</div>'}
+document.getElementById('search').addEventListener('input',renderMatches);document.getElementById('market').addEventListener('change',renderMatches);renderMatches();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active')}));
+const players=[["Kylian Mbappé","Exemple de fiche • Real Madrid", "Tirs / 90 min : à connecter"],["Erling Haaland","Exemple de fiche • Manchester City","Buts / 90 min : à connecter"],["Ousmane Dembélé","Exemple de fiche • PSG","Titularisations : à connecter"]];
+document.getElementById('players').innerHTML=players.map(p=>`<div class="player"><h4>${p[0]}</h4><p>${p[1]}</p><strong>—</strong><p>${p[2]}</p><div class="notice">Statistiques non chargées dans le prototype.</div></div>`).join('');
+let bets=JSON.parse(localStorage.getItem('vortexBets')||'[]');
+function money(n){return n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
+function update(){document.getElementById('trackedCount').textContent=bets.length;let pnl=bets.reduce((s,b)=>s+(b.result==='won'?b.stake*(b.odds-1):b.result==='lost'?-b.stake:0),0);document.getElementById('balance').textContent=money(pnl);document.getElementById('betRows').innerHTML=bets.length?bets.map((b,i)=>{let net=b.result==='won'?b.stake*(b.odds-1):b.result==='lost'?-b.stake:0;return `<tr><td>${b.name}</td><td>${money(b.stake)}</td><td>${b.odds.toFixed(2)}</td><td>${({pending:'En attente',won:'Gagné',lost:'Perdu',void:'Remboursé'})[b.result]}</td><td style="color:${net>0?'var(--green)':net<0?'var(--red)':'var(--muted)'}">${money(net)}</td><td><button class="btn ghost" onclick="removeBet(${i})">×</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">Aucun pari enregistré.</td></tr>';localStorage.setItem('vortexBets',JSON.stringify(bets))}
+window.removeBet=i=>{bets.splice(i,1);update()};
+document.getElementById('addBet').onclick=()=>{let name=document.getElementById('betName').value.trim(),stake=Number(document.getElementById('stake').value),odds=Number(document.getElementById('odds').value),result=document.getElementById('result').value;if(!name||stake<=0||odds<1.01){alert('Renseigne un pari, une mise positive et une cote supérieure ou égale à 1,01.');return}bets.unshift({name,stake,odds,result});document.getElementById('betName').value='';document.getElementById('stake').value='';document.getElementById('odds').value='';update()};
+document.getElementById('clearBets').onclick=()=>{if(confirm('Effacer tout l’historique ?')){bets=[];update()}};update();
+</script></body></html>
